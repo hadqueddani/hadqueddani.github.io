@@ -30,7 +30,7 @@ import {
   logout,
   moderation,
   publish,
-} from "./community-account.js";
+} from "./community-account.js?v=oficiales-1";
 let navigation;
 function accountNav() {
   const user = session.user;
