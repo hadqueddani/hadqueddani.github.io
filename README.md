@@ -78,6 +78,8 @@ Coste incremental previsto de este despliegue dentro del plan gratuito **USD 0**
 
 Se verificó el despliegue con Node 24.22.3, Wrangler 4.170.0 y GitHub CLI 2.106.0. Wrangler está fijado en el proyecto. Las variables privadas locales y el archivo de configuración generado para producción están excluidos de Git. `_config.yml` excluye el backend de la publicación de Pages.
 
+En este equipo Windows también existe Node 18. El lanzador del proyecto selecciona la versión compatible instalada para cada comando. Desde `backend`, por ejemplo, `.\scripts\windows.ps1 npm test` y `.\scripts\windows.ps1 node scripts/provision.mjs` usan Node 24.
+
 Desde `backend`, prepara y arranca el entorno local con Node 22.12 o posterior.
 
 ```sh
@@ -107,6 +109,6 @@ El SDK de Unity reside en `Assets/YarmCommunity` del proyecto del juego. Desde *
 | Puntuaciones y moderación | Un envío válido registró 1 000 000 de puntos. El Worker rechazó el segundo envío de la misma partida y una distribución imposible de juicios. Ocultar el nivel devolvió 404 en su descarga. Restaurarlo restituyó el acceso. |
 | Cuotas y contenido | Las pruebas automatizadas comprueban las reservas concurrentes contra las cuotas global e individual, la liberación de espacio después del borrado, los hashes, los formatos de archivo y las diferencias de puntuación por modo. Se validaron tres exportaciones existentes de YARM. |
 | Unity 6000.3.8f1 | El ensamblado compiló en el proyecto. Un reproductor de prueba Windows x64 compilado con IL2CPP y stripping alto completó el enlace de cuenta, la publicación, la descarga con progreso, la reutilización de la caché y el ranking contra workerd local. |
-| Menú y gameplay de YARM | En Play Mode se pulsó el botón real de Comunidad, se instaló la versión del catálogo y se abrió mediante el cargador del juego. Al terminar un mapa de dos notas con dos fallos, el ranking local recibió una fila con cero puntos y versión de YARM 0.0.3. |
+| Menú y gameplay de YARM | En Play Mode se pulsó el botón real de Comunidad, se instaló la versión del catálogo y se abrió mediante el cargador del juego. Al terminar un mapa de dos notas con dos fallos, el ranking local recibió una fila con cero puntos y versión de YARM 0.0.3. Con la sesión cerrada, el mismo mapa instalado volvió a abrirse y a reproducir su audio. El ranking conservó su única entrada. |
 
 Los datos de prueba de producción se retiraron. El propietario dejó la asignación de la primera cuenta administradora para más adelante. La distribución de una nueva versión del juego a los jugadores queda a cargo del proceso de lanzamiento del proyecto.
