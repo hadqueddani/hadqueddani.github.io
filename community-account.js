@@ -28,6 +28,7 @@ import {
   formValues,
   safeNext,
 } from "./community-ui.js";
+import { officialPublishLink } from "./community-official.js";
 async function account(query, signal) {
   const register = query.get("mode") === "register";
   const dest = safeNext(query.get("next")),
@@ -206,7 +207,7 @@ async function publish(id, signal) {
       head("Creadores", label) +
       requireSignIn(
         "Necesitas una cuenta para publicar y gestionar tus niveles.",
-      );
+      ) + `<div class="official-links">${officialPublishLink}</div>`;
     return;
   }
   const [cfg, data] = await Promise.all([
@@ -232,6 +233,7 @@ async function publish(id, signal) {
         ? `Añade una versión de ${previous.title}. Cada versión conserva su clasificación.`
         : "Comparte un ZIP jugable exportado desde YARM.",
     ) +
+    (id ? "" : `<div class="official-links">${officialPublishLink}</div>`) +
     `<div class="form-shell panel"><form class="stack" id="upload"><fieldset class="stack fields"><label>Título<input name="title" required maxlength="100" value="${esc(previous.title)}"></label>
     <label>Descripción<textarea name="description" maxlength="2000">${esc(previous.description)}</textarea></label>
     <div class="pair"><label>BPM<input type="number" name="bpm" step="any" min="1" max="1500" required value="${esc(previous.bpm)}"></label>

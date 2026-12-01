@@ -5,6 +5,7 @@ Portal de niveles de **Yet Another Rhythm Mania**. Los jugadores pueden descubri
 | Servicio | Recurso |
 | --- | --- |
 | Portal en GitHub Pages | [hadqueddani.github.io](https://hadqueddani.github.io/) |
+| Descargas oficiales con bundles | [Catálogo oficial](https://hadqueddani.github.io/#/oficiales) · [GitHub Releases de YARM](https://github.com/hadqueddani/yarm/releases) |
 | API REST en Cloudflare Workers | [Estado](https://yarm-community.yarm-cdfda6bf.workers.dev/api/health) · [Configuración pública](https://yarm-community.yarm-cdfda6bf.workers.dev/api/config) |
 | Descubrimiento para Unity | [community-endpoint.json](https://hadqueddani.github.io/community-endpoint.json) |
 | Metadatos y rankings | D1 `yarm-community` |
@@ -26,6 +27,16 @@ El despliegue usa la modalidad sin facturación solicitada por el propietario. W
 5. Retirar un nivel lo hace inaccesible inmediatamente. Un proceso de limpieza elimina sus objetos y devuelve la reserva al confirmar la eliminación. También recupera las reservas abandonadas, las sesiones vencidas y los permisos de enlace caducados.
 
 El perfil de contenido admite un nivel por ZIP, con `levelinfo.txt`, el chart de bloques exportado por YARM, efectos JSON o CSV, audio WAV/MP3/Vorbis y medios PNG/JPEG locales. La validación admite 128 entradas, hasta 96 MiB expandidos y un total de 4 MiB de texto. El perfil excluye extensiones ejecutables, Addressables, enlaces simbólicos, referencias remotas, vídeo y atlas XML. La portada independiente admite hasta 2 MB, 4096 píxeles por lado y 12 megapíxeles. Las comprobaciones estructurales se complementan con denuncias de los jugadores y moderación.
+
+### Paquetes oficiales en GitHub Releases
+
+El catálogo **Oficiales** permite descargar niveles con escenarios de Unity y colecciones grandes desde el repositorio público `hadqueddani/yarm`. El navegador lee los metadatos públicos y descarga cada ZIP directamente de GitHub. Este recorrido funciona sin cuenta de YARM, sin un token de GitHub en la página y sin consumir el almacén de Cloudflare.
+
+1. Desde **Publicar → Publicar un paquete oficial con bundles**, abre el formulario de publicación de GitHub con una cuenta que pueda escribir en el repositorio.
+2. Crea una etiqueta que empiece por `niveles-` (por ejemplo, `niveles-bite-v1`). Adjunta los ZIP de menos de 2 GiB con el nombre `<nivel>--<plataforma>.zip`. Se admiten `windows-x64`, `android`, `linux-x64`, `macos` y `portable`. Compila los bundles para el destino indicado. Reserva `portable` para paquetes que funcionen en todas las plataformas admitidas.
+3. Publica el lanzamiento como versión final. En **Oficiales** se podrá elegir la versión y filtrar sus archivos por plataforma o nombre. La etiqueta opcional de un archivo en GitHub permite mostrar un título propio. El detalle muestra su tamaño y el SHA-256. Se consultan todas las páginas de lanzamientos y de archivos, incluidos los lanzamientos con 1.000 adjuntos.
+
+Los ZIP históricos `LevelsOF_*.zip` de los lanzamientos `Levels_OF` se muestran con plataforma sin especificar. Para el archivo de 0.0.1, anterior a las huellas que publica GitHub, se comprobó el SHA-256 del ZIP completo. Los paquetes nuevos usan el digest de GitHub. Si la API pública limita las consultas, el catálogo ofrece el enlace a los lanzamientos. La lista y los archivos de cada versión se reutilizan durante un minuto en la pestaña. [Documentación de GitHub Releases](https://docs.github.com/es/repositories/releasing-projects-on-github/about-releases)
 
 ### Cuentas y partidas
 

@@ -837,6 +837,46 @@ select {
   word-break: break-all;
   font-size: 0.88rem;
 }
+.official-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 1rem 0;
+}
+.official-file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.official-file h2 {
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+.official-file details {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.official-file summary, .official-instructions + details summary {
+  cursor: pointer;
+}
+.official-file details p, .official-instructions + details p {
+  margin: 0.5rem 0;
+}
+.official-instructions {
+  padding-inline-start: 1.4rem;
+}
+.official-instructions li {
+  padding: 0.3rem 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 660px) {
+  .official-file { grid-template-columns: 1fr; }
+  .official-file .btn { justify-self: start; }
+}
 .subhead {
   font-size: 1.65rem;
   margin: 1.8rem 0 1rem;

@@ -1,4 +1,5 @@
 import { api, assetUrl, encode, session } from "./community-api.js";
+import { officialCatalog, officialPublisher } from "./community-official.js";
 import {
   main,
   difficulty,
@@ -50,6 +51,7 @@ function highlight(route) {
     home: "home",
     explore: "explore",
     level: "explore",
+    oficiales: "oficiales",
     rankings: "rankings",
     ranking: "rankings",
   }[route];
@@ -72,9 +74,9 @@ async function home(signal) {
       target.innerHTML = items.length
         ? cards(items.slice(0, 4))
         : state(
-            "La primera pista está libre",
-            "El catálogo aún no tiene niveles publicados.",
-            btn("#/publish", "Publicar un nivel"),
+            "Todavía no hay niveles de la comunidad",
+            "Puedes descargar las colecciones oficiales de YARM.",
+            btn("#/oficiales", "Ver niveles oficiales"),
           );
     } catch (error) {
       failure(target, error, refresh);
@@ -382,6 +384,10 @@ async function render(focus = true) {
     switch (name) {
       case "home":
         return await home(signal);
+      case "oficiales":
+        if (!id) return await officialCatalog(query, signal);
+        if (id === "publicar") return officialPublisher();
+        break;
       case "explore":
       case "rankings":
         return await explore(name === "rankings", query, signal);
